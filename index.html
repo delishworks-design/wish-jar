@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wish Jar · 13 wishes for the new year</title>
+<meta name="description" content="Write 13 wishes on Dec 21 and fold them into the jar. From Dec 25, burn one a night. The last wish is yours on Jan 6.">
+<meta name="theme-color" content="#0a0f18">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Crect x='18' y='20' width='28' height='34' rx='9' fill='none' stroke='%23f4ecdb' stroke-width='4'/%3E%3Cpath d='M24 12h16' stroke='%23f3b562' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M25 42l7-6 7 7-3 4h-8z' fill='%23f3b562'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #080d1a;
+  --ink: #f0e9db;
+  --soft: #b6bdcf;
+  --muted: #8d96ab;
+  --amber: #e9ae63;
+  --amber-2: #f6d09a;
+  --line: rgba(244, 236, 219, .1);
+  --paper: #f5ead0;
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  background: #0a0f18;
+  overflow-x: hidden;
+}
+::selection { background: rgba(243, 181, 98, .35); color: #fff; }
+button, textarea { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* sky */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(1100px 640px at 82% 28%, rgba(233, 174, 99, .085), transparent 62%),
+    radial-gradient(900px 620px at 8% -8%, rgba(96, 124, 190, .10), transparent 60%),
+    radial-gradient(1200px 800px at 50% 115%, rgba(36, 48, 82, .42), transparent 65%),
+    linear-gradient(180deg, #0c1320 0%, #0a0f18 62%, #080c14 100%);
+}
+.sky span { position: absolute; border-radius: 50%; background: #fff6e2; animation: twinkle var(--t) ease-in-out var(--d) infinite alternate; }
+@keyframes twinkle { from { opacity: .04; } to { opacity: var(--o); } }
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: min(1160px, 100% - clamp(28px, 6vw, 72px));
+  margin-inline: auto;
+  padding: 24px 0 calc(22px + env(safe-area-inset-bottom));
+}
+
+/* top bar */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 600; font-size: 1.32rem; letter-spacing: -.01em; white-space: nowrap; }
+.brand svg { flex: none; }
+
+/* stage */
+.stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas: "hero" "scene" "panel" "guide";
+  gap: 14px;
+  align-items: center;
+}
+.hero { grid-area: hero; animation: rise .7s cubic-bezier(.2, .7, .3, 1) backwards; }
+.scene { grid-area: scene; animation: rise .7s .08s cubic-bezier(.2, .7, .3, 1) backwards; }
+.panel { grid-area: panel; animation: rise .7s .16s cubic-bezier(.2, .7, .3, 1) backwards; }
+.guide {
+  grid-area: guide;
+  margin-top: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  animation: rise .7s .24s cubic-bezier(.2, .7, .3, 1) backwards;
+}
+.guide::before {
+  content: "How it works";
+  display: block;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.panel:focus { outline: none; }
+.panel.swap > * { animation: swapIn .34s cubic-bezier(.2, .7, .3, 1) backwards; }
+@keyframes swapIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+
+.eyebrow { margin: 0; color: var(--muted); font-size: .7rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
+h1 {
+  margin: 12px 0 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2.55rem, 4.9vw + .6rem, 4.05rem);
+  line-height: 1.0;
+  letter-spacing: -.028em;
+  text-wrap: balance;
+}
+h1 em { display: inline-block; font-style: italic; font-weight: 500; color: var(--amber-2); letter-spacing: -.02em; }
+.hero-date { margin: 12px 0 0; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(1.32rem, 4.4vw, 2.2rem); line-height: 1.12; letter-spacing: -.015em; color: var(--amber-2); text-wrap: balance; }
+.lede { max-width: 48ch; margin: 0; color: var(--soft); font-size: clamp(.94rem, .3vw + .88rem, 1rem); line-height: 1.62; }
+
+.steps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; max-width: 44ch; }
+.steps li { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: .9rem; line-height: 1.35; transition: color .3s; }
+.steps .n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .18); font-size: .72rem; font-weight: 700; transition: background .3s, color .3s, border-color .3s; }
+.steps li.active { color: var(--ink); }
+.steps li.active .n { background: var(--amber); border-color: transparent; color: #251504; box-shadow: 0 0 10px rgba(233, 174, 99, .22); }
+.steps li.done { color: rgba(244, 236, 219, .58); }
+.steps li.done .n { background: rgba(243, 181, 98, .16); border-color: rgba(243, 181, 98, .42); color: var(--amber-2); font-size: 0; }
+.steps li.done .n::before { content: "✓"; font-size: .78rem; }
+
+/* scene */
+.scene {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(10px, 3.2vw, 32px);
+  padding-bottom: 26px;
+}
+.scene .ambient {
+  position: absolute;
+  right: 6%;
+  bottom: 4%;
+  width: clamp(280px, 36vw, 420px);
+  height: clamp(280px, 36vw, 420px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 55% 62%, rgba(243, 165, 80, .11), transparent 66%);
+  pointer-events: none;
+}
+.shelf {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 24px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(243, 181, 98, .16) 18%, rgba(255, 255, 255, .15) 50%, rgba(243, 181, 98, .2) 80%, transparent);
+  pointer-events: none;
+}
+
+/* jar */
+.jar {
+  position: relative;
+  z-index: 2;
+  width: clamp(176px, 50vw, 236px);
+  aspect-ratio: .78;
+  filter: drop-shadow(0 22px 30px rgba(0, 0, 0, .34));
+  transform-origin: 50% 100%;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.jar.jolt { animation: jolt .56s cubic-bezier(.3, .8, .4, 1); }
+@keyframes jolt {
+  0%, 100% { transform: rotate(0) translateY(0); }
+  20% { transform: rotate(-2.2deg) translateY(-3px); }
+  45% { transform: rotate(1.8deg) translateY(0); }
+  70% { transform: rotate(-1deg); }
+}
+.jar-lid {
+  position: absolute;
+  z-index: 4;
+  top: -1%;
+  left: 50%;
+  width: 52%;
+  height: 6.5%;
+  border-radius: 8px 8px 5px 5px;
+  background:
+    repeating-linear-gradient(90deg, rgba(90, 58, 30, .16) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg, #d9b48a, #a67c51 58%, #7c5836);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, .4), inset 0 2px 0 rgba(255, 255, 255, .35);
+  transform: translate(-50%, -92%);
+  opacity: 0;
+  transition: transform .55s cubic-bezier(.2, .9, .3, 1.25), opacity .3s;
+}
+.jar.sealed .jar-lid { opacity: 1; transform: translate(-50%, 0); }
+.jar-mouth {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  width: 58%;
+  height: 5.5%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .04));
+  border: 2px solid rgba(236, 242, 255, .42);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .45), inset 0 3px 7px rgba(0, 0, 0, .5);
+}
+.jar-neck {
+  position: absolute;
+  z-index: 1;
+  top: 4%;
+  left: 50%;
+  width: 50%;
+  height: 8%;
+  transform: translateX(-50%);
+  border-left: 2px solid rgba(236, 242, 255, .26);
+  border-right: 2px solid rgba(236, 242, 255, .26);
+  background: linear-gradient(90deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .02) 45%, rgba(255, 255, 255, .08));
+}
+.jar-body {
+  position: absolute;
+  top: 8%;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 26% 26% 30% 30% / 9% 9% 14% 14%;
+  border: 2px solid rgba(232, 240, 255, .32);
+  background: linear-gradient(118deg, rgba(255, 255, 255, .11) 0%, rgba(255, 255, 255, .025) 32%, rgba(255, 255, 255, .05) 62%, rgba(255, 255, 255, .13) 100%);
+  box-shadow: inset 0 0 34px rgba(150, 190, 255, .11), inset 16px 0 26px rgba(255, 255, 255, .07), inset -10px -12px 24px rgba(0, 0, 0, .28);
+  overflow: hidden;
+}
+.jar-clip {
+  position: absolute;
+  inset: 9% 6.5% 4.5% 6.5%;
+  overflow: hidden;
+  border-radius: 22% 22% 24% 24% / 7% 7% 10% 10%;
+}
+.slips { position: absolute; inset: 0; }
+.jar-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(102deg, transparent 0 13%, rgba(255, 255, 255, .22) 14%, rgba(255, 255, 255, .04) 21%, transparent 28%),
+    radial-gradient(60% 18% at 26% 5%, rgba(255, 255, 255, .28), transparent 70%),
+    linear-gradient(180deg, transparent 78%, rgba(0, 0, 0, .18));
+}
+.jar-tag {
+  position: absolute;
+  z-index: 5;
+  top: 19%;
+  right: -11%;
+  padding: 7px 11px 6px;
+  border-radius: 4px;
+  background: linear-gradient(160deg, #f7ecd6, #e6d2ab);
+  color: #3b2b18;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  line-height: 1;
+  transform: rotate(7deg);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, .4);
+}
+.jar-tag::before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: 46%;
+  width: 17px;
+  height: 1.5px;
+  background: rgba(240, 222, 190, .75);
+  transform: rotate(-30deg);
+  transform-origin: right center;
+}
+
+/* slips */
+.slip {
+  position: absolute;
+  width: 34px;
+  height: 22px;
+  border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .38), inset 0 -2px 2px rgba(110, 80, 40, .22), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.slip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, rgba(255, 255, 255, .15) 0%, transparent 22%, rgba(120, 90, 50, .16) 49%, rgba(255, 255, 255, .12) 51%, transparent 56%, rgba(0, 0, 0, .06) 100%);
+}
+.slip::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  right: 8px;
+  height: 8px;
+  background: linear-gradient(rgba(70, 48, 25, .4) 0 2px, transparent 2px 6px, rgba(70, 48, 25, .26) 6px 8px);
+  border-radius: 2px;
+}
+.slip.ghost { z-index: 30; pointer-events: none; will-change: transform, opacity; }
+.slip.burning {
+  background: #1c0f08 !important;
+  box-shadow: 0 0 20px 5px rgba(255, 140, 50, .75), inset 0 0 10px rgba(255, 175, 80, .9);
+}
+
+/* candle */
+.candle { position: relative; z-index: 2; width: clamp(38px, 4vw, 46px); height: 120px; flex: none; }
+.flame-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 44px;
+  width: clamp(122px, 38vw, 150px);
+  height: clamp(122px, 38vw, 150px);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 190, 105, .25), rgba(255, 180, 90, .07) 42%, transparent 70%);
+  pointer-events: none;
+  transition: opacity .3s;
+  animation: glowPulse 3.4s ease-in-out infinite alternate;
+}
+@keyframes glowPulse { from { opacity: .82; } to { opacity: 1; } }
+.flame {
+  position: absolute;
+  left: 50%;
+  bottom: 92px;
+  width: 21px;
+  height: 23px;
+  background: radial-gradient(circle at 62% 68%, #fff7dd 0%, #ffd47e 34%, #f59b3c 68%, rgba(240, 130, 45, .15) 100%);
+  border-radius: 0 56% 56% 56%;
+  box-shadow: 0 0 16px 4px rgba(255, 175, 80, .32);
+  transform: translateX(-50%) rotate(45deg);
+  transform-origin: 50% 50%;
+  animation: flicker 2.1s ease-in-out infinite alternate;
+  transition: box-shadow .25s;
+}
+@keyframes flicker {
+  0% { transform: translateX(-50%) rotate(45deg) scale(1, 1); }
+  30% { transform: translateX(-50%) rotate(45deg) scale(1.05, .96) translateY(.4px); }
+  60% { transform: translateX(-50%) rotate(45deg) scale(.96, 1.05); }
+  100% { transform: translateX(-50%) rotate(45deg) scale(1.02, .98) translateY(-.5px); }
+}
+.flame.flare { box-shadow: 0 0 44px 16px rgba(255, 190, 95, .85), 0 0 90px 30px rgba(255, 150, 60, .4); animation-duration: .5s; }
+.flame.flare + .wick { background: #5a2a0e; }
+.wick { position: absolute; bottom: 85px; left: 50%; width: 2px; height: 9px; transform: translateX(-50%); border-radius: 2px; background: #2a1c12; }
+.wax {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 86px;
+  border-radius: 7px 7px 10px 10px;
+  background: linear-gradient(90deg, #cdb592, #f5e8d2 38%, #ecd9bc 55%, #c4aa85);
+  box-shadow: inset -5px 0 7px rgba(90, 60, 30, .28), inset 5px 0 7px rgba(255, 255, 255, .35), 0 10px 22px rgba(0, 0, 0, .45);
+}
+.wax::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 5px;
+  right: 5px;
+  height: 11px;
+  border-radius: 50%;
+  background: #f6ebd8;
+  box-shadow: inset 0 -3px 4px rgba(150, 110, 60, .22);
+}
+.wax::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 9px;
+  width: 6px;
+  height: 26px;
+  border-radius: 0 0 6px 6px;
+  background: rgba(255, 252, 244, .65);
+  box-shadow: inset -2px 0 2px rgba(150, 110, 60, .2);
+}
+
+/* embers + spark */
+.ember, .spark { position: absolute; z-index: 25; pointer-events: none; border-radius: 50%; }
+.ember { width: 4px; height: 4px; background: #ffcf87; box-shadow: 0 0 8px 2px rgba(255, 170, 70, .8); }
+.spark { width: 7px; height: 7px; background: #ffe6b8; box-shadow: 0 0 16px 5px rgba(255, 200, 120, .8); }
+
+/* panel */
+.panel {
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: clamp(20px, 2.4vw, 26px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .24);
+}
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.kicker { color: var(--muted); font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.count { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+.count b { color: var(--ink); font-weight: 600; }
+.pips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+.pips span { width: 6px; height: 6px; border-radius: 50%; background: rgba(244, 236, 219, .13); transition: background .3s; }
+.pips span.on { background: var(--amber-2); }
+.panel-title { margin: 0 0 8px; font-family: var(--serif); font-weight: 600; font-size: clamp(1.38rem, 2.2vw, 1.72rem); line-height: 1.16; letter-spacing: -.015em; }
+.note { margin: 0 0 18px; color: var(--soft); font-size: .93rem; line-height: 1.6; max-width: 46ch; }
+
+.wish-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+  padding: 14px 16px;
+  color: var(--ink);
+  background: rgba(8, 12, 22, .42);
+  border: 1px solid rgba(244, 236, 219, .12);
+  border-radius: 14px;
+  font-size: 1rem;
+  line-height: 1.5;
+  caret-color: var(--amber);
+  transition: border-color .2s, box-shadow .2s;
+}
+.wish-form textarea::placeholder { color: rgba(244, 236, 219, .38); }
+.wish-form textarea:focus { outline: none; border-color: rgba(233, 174, 99, .75); box-shadow: 0 0 0 3px rgba(233, 174, 99, .12); }
+.form-row { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin-top: 12px; }
+.form-row .hint { margin: 0; flex: 1 1 180px; }
+.hint { margin: 12px 0 0; color: var(--muted); font-size: .82rem; line-height: 1.55; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: .94rem;
+  letter-spacing: .01em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform .16s, box-shadow .22s, filter .22s, opacity .22s;
+}
+.btn.primary {
+  color: #261504;
+  background: linear-gradient(180deg, #f7d29b, var(--amber));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .26), inset 0 1px 0 rgba(255, 255, 255, .42);
+}
+.btn.primary:hover { transform: translateY(-1px); filter: brightness(1.03); }
+.btn.primary:active { transform: translateY(1px) scale(.97); filter: brightness(.97); }
+.btn.ink { color: #f8eedb; background: linear-gradient(180deg, #33281b, #20170d); box-shadow: 0 8px 20px rgba(40, 25, 10, .3); }
+.btn.ink:hover { transform: translateY(-1px); filter: brightness(1.12); }
+.btn.ink:active { transform: scale(.97); filter: brightness(1.02); }
+.btn:focus-visible { outline: 3px solid rgba(255, 215, 147, .85); outline-offset: 3px; }
+.btn:disabled { opacity: .42; cursor: not-allowed; transform: none; filter: none; box-shadow: none; }
+
+.kept { margin: 4px 0 6px; padding-left: 18px; border-left: 2px solid rgba(233, 174, 99, .55); }
+.kept blockquote { margin: 12px 0 14px; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(1.4rem, 2.6vw, 1.78rem); line-height: 1.32; color: var(--ink); overflow-wrap: anywhere; }
+.kept .hint { margin-top: 0; }
+
+/* reveal */
+.reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(4, 7, 14, .68);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+.reveal.open { opacity: 1; pointer-events: auto; }
+.reveal-card {
+  position: relative;
+  width: min(520px, 100%);
+  padding: clamp(28px, 5vw, 44px);
+  border-radius: 20px;
+  color: #2a2218;
+  background:
+    radial-gradient(120% 70% at 15% 0%, rgba(255, 255, 255, .7), transparent 55%),
+    linear-gradient(160deg, #fbf4e4, #eedec0);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .5), 0 0 60px rgba(243, 181, 98, .1);
+  transform: translateY(16px) scale(.96);
+  transition: transform .4s cubic-bezier(.2, .9, .3, 1.25);
+}
+.reveal.open .reveal-card { transform: none; }
+.reveal-card .kicker { color: #9a5a16; }
+.reveal-card h2 { margin: 12px 0 0; font-family: var(--serif); font-weight: 600; font-size: clamp(1.7rem, 4vw, 2.15rem); line-height: 1.1; letter-spacing: -.015em; }
+.reveal-card blockquote {
+  margin: 18px 0 20px;
+  padding: 16px 0;
+  border-block: 1px solid rgba(70, 48, 25, .22);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.45rem, 4vw, 1.95rem);
+  line-height: 1.3;
+  color: #33261a;
+  overflow-wrap: anywhere;
+}
+.reveal-card .note { color: #6a5a45; margin-bottom: 22px; max-width: 40ch; }
+.seal {
+  position: absolute;
+  top: -15px;
+  right: 24px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #2c1705;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: .95rem;
+  letter-spacing: .02em;
+  background: radial-gradient(circle at 34% 28%, #ffd88e, #e29a3f 58%, #a5641e);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .35), inset 0 2px 4px rgba(255, 255, 255, .45), inset 0 -2px 4px rgba(90, 45, 5, .35);
+  transform: rotate(8deg);
+}
+
+/* toast + footer */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(26px + env(safe-area-inset-bottom));
+  z-index: 60;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: rgba(17, 23, 37, .96);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .38);
+  color: var(--ink);
+  font-size: .86rem;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  pointer-events: none;
+  transition: opacity .3s, transform .3s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.foot { margin-top: clamp(28px, 5vw, 48px); color: var(--muted); font-size: .76rem; line-height: 1.6; }
+.foot p { margin: 0; }
+.linkbtn {
+  min-height: 40px;
+  padding: 0 14px;
+  background: rgba(255, 255, 255, .02);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--soft);
+  font-family: var(--sans);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.linkbtn:hover { color: var(--ink); border-color: rgba(244, 236, 219, .22); background: rgba(255, 255, 255, .05); }
+.linkbtn:focus-visible { outline: 2px solid var(--amber-2); outline-offset: 3px; }
+.linkbtn.armed { color: #ffb8a6; border-color: rgba(255, 184, 166, .45); background: rgba(255, 184, 166, .06); }
+.linkbtn[hidden] { display: none; }
+
+/* desktop layout */
+@media (min-width: 980px) and (max-height: 820px) {
+  h1 { margin-top: 10px; font-size: clamp(2.55rem, 4vw + .3rem, 3.15rem); }
+  .hero-date { margin-top: 8px; font-size: clamp(1.25rem, 2vw + .5rem, 1.7rem); }
+  .topbar { margin-bottom: 12px; }
+  .stage { row-gap: 9px; }
+  .scene { min-height: 380px; }
+  .lede { font-size: .92rem; line-height: 1.56; }
+  .steps { margin-top: 12px; gap: 6px; }
+  .steps li { font-size: .86rem; }
+  .steps .n { width: 24px; height: 24px; }
+  .panel { padding: 18px 22px; }
+  .wish-form textarea { min-height: 78px; }
+}
+
+@media (min-width: 980px) {
+  .topbar { margin-bottom: clamp(20px, 3vw, 32px); }
+  .stage {
+    grid-template-columns: 1.04fr .96fr;
+    grid-template-areas: "hero scene" "guide scene" "panel scene";
+    align-items: center;
+    row-gap: 14px;
+    column-gap: clamp(30px, 5vw, 76px);
+  }
+  .hero { align-self: end; padding-top: 8px; }
+  h1 { margin-top: 14px; }
+  .guide { margin-top: 0; padding-top: 0; border-top: 0; align-self: start; }
+  .guide::before { display: none; }
+  .steps { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .panel { align-self: start; }
+  .scene { min-height: 460px; padding-bottom: 32px; gap: clamp(12px, 3vw, 32px); }
+  .jar { width: clamp(196px, 20vw, 252px); }
+  .shelf { bottom: 30px; }
+}
+
+@media (max-width: 979px) {
+  .toast { top: calc(10px + env(safe-area-inset-top)); bottom: auto; transform: translate(-50%, -12px); }
+  .toast.show { transform: translate(-50%, 0); }
+}
+
+@media (max-width: 380px) {
+  .jar { width: clamp(160px, 46vw, 236px); }
+}
+
+@media (max-width: 359px) {
+  .topbar { gap: 8px; }
+  .brand { gap: 7px; font-size: 1.12rem; }
+  .brand svg { width: 21px; height: 21px; }
+  .linkbtn { padding: 0 11px; font-size: .74rem; }
+}
+
+@media (max-width: 440px) {
+  .form-row .btn { width: 100%; }
+  .jar-tag { right: -6%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .sky span { animation: none; opacity: var(--o); }
+}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" width="25" height="25" fill="none" aria-hidden="true">
+        <rect x="6.5" y="8" width="11" height="13" rx="3.5" stroke="#f4ecdb" stroke-opacity=".8" stroke-width="1.7"/>
+        <path d="M8.5 5.5h7" stroke="#f3b562" stroke-width="2" stroke-linecap="round"/>
+        <path d="M9 17l3-2 3 3-1 2h-4z" fill="#f3b562"/>
+      </svg>
+      <span>Wish Jar</span>
+    </div>
+    <button class="linkbtn" id="resetBtn" type="button" hidden>New jar</button>
+  </header>
+
+  <main class="stage">
+    <header class="hero" aria-labelledby="title">
+      <p class="eyebrow">The 13-wishes ritual</p>
+      <h1 id="title">13 wishes.<br>One jar.</h1>
+      <p class="hero-date" id="heroDate">Dec 21, 2026 — Jan 6, 2027</p>
+    </header>
+
+    <section class="scene" id="scene" aria-label="Jar of wishes">
+      <div class="ambient" aria-hidden="true"></div>
+      <div class="jar" id="jar" aria-hidden="true">
+        <div class="jar-lid"></div>
+        <div class="jar-mouth"></div>
+        <div class="jar-neck"></div>
+        <div class="jar-body">
+          <div class="jar-clip"><div class="slips" id="slips"></div></div>
+          <div class="jar-shine"></div>
+        </div>
+        <div class="jar-tag" id="jarTag">2027</div>
+      </div>
+      <div class="candle" id="candle" aria-hidden="true">
+        <div class="flame-glow"></div>
+        <div class="flame" id="flame"></div>
+        <div class="wick"></div>
+        <div class="wax"></div>
+      </div>
+      <div class="shelf" aria-hidden="true"></div>
+    </section>
+
+    <section class="panel" id="panel" aria-live="polite" tabindex="-1"></section>
+
+    <section class="guide" aria-label="How it works">
+      <p class="lede">Write 13 wishes and fold them into the jar. Burn one a night from Dec 25. On Jan 6, the last one is yours.</p>
+      <ol class="steps" id="steps" aria-label="Ritual steps">
+        <li data-step="write"><span class="n">1</span><span class="t">Write 13 wishes</span></li>
+        <li data-step="burn"><span class="n">2</span><span class="t">Burn one a night · Dec 25 – Jan 5</span></li>
+        <li data-step="open"><span class="n">3</span><span class="t">Open the last wish · Jan 6</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Your wishes stay on this device.</p>
+  </footer>
+</div>
+
+<div class="reveal" id="reveal" role="dialog" aria-modal="true" aria-labelledby="revealTitle" aria-hidden="true">
+  <div class="reveal-card">
+    <div class="seal" id="seal" aria-hidden="true">2027</div>
+    <p class="kicker" id="revealKicker">The last wish</p>
+    <h2 id="revealTitle">This one is yours.</h2>
+    <blockquote id="revealText"></blockquote>
+    <p class="note">Read it every morning — and make it happen.</p>
+    <button class="btn ink" id="revealClose" type="button">Done</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- constants ---------- */
+  var MAX = 13, NIGHTS = 12;
+  var SLOTS = [
+    { x: 50, y: 6, r: -8 },
+    { x: 29, y: 10, r: 12 },
+    { x: 71, y: 11, r: -17 },
+    { x: 49, y: 17, r: 5 },
+    { x: 23, y: 23, r: -21 },
+    { x: 75, y: 24, r: 14 },
+    { x: 41, y: 29, r: -4 },
+    { x: 62, y: 31, r: 20 },
+    { x: 27, y: 37, r: 8 },
+    { x: 70, y: 40, r: -12 },
+    { x: 47, y: 43, r: 6 },
+    { x: 60, y: 50, r: -19 },
+    { x: 38, y: 53, r: 15 }
+  ];
+  var TINTS = ['#f6ecd5', '#f2e3c6', '#f8e9cd', '#ebdabb'];
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  var nowRef = new Date();
+  var Y = nowRef.getMonth() >= 10 ? nowRef.getFullYear() : nowRef.getFullYear() - 1;
+  var NEXT = Y + 1;
+  var KEY = 'wishjar.v1.' + Y;
+
+  /* ---------- helpers ---------- */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function ymd(d) { d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function uid() { return Math.random().toString(36).slice(2, 10); }
+  function prefersReduce() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function canAnimate() { return !prefersReduce() && typeof Element.prototype.animate === 'function'; }
+  function haptic(p) { try { if (navigator.vibrate && !prefersReduce()) navigator.vibrate(p); } catch (e) {} }
+  function pips(total, filled) {
+    var out = '';
+    for (var i = 0; i < total; i++) out += '<span class="' + (i < filled ? 'on' : '') + '"></span>';
+    return out;
+  }
+
+  /* ---------- state ---------- */
+  var state = load();
+  var busy = false;
+  var lastPhase = null, swapTimer, panelH;
+
+  function blank() { return { wishes: [], burned: [], ritualStart: null, kept: null }; }
+
+  function load() {
+    var s = blank();
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY));
+      if (!raw || typeof raw !== 'object') return s;
+      if (Array.isArray(raw.wishes)) {
+        raw.wishes.slice(0, MAX).forEach(function (w) {
+          if (w && typeof w.text === 'string' && w.text.trim()) {
+            s.wishes.push({ id: typeof w.id === 'string' ? w.id : uid(), text: w.text.trim(), slot: w.slot });
+          }
+        });
+      }
+      if (Array.isArray(raw.burned)) {
+        s.burned = raw.burned.filter(function (n) { return typeof n === 'number' && isFinite(n); }).slice(0, NIGHTS);
+      }
+      s.ritualStart = typeof raw.ritualStart === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.ritualStart) ? raw.ritualStart : null;
+      if (raw.kept && typeof raw.kept.text === 'string' && raw.kept.text.trim()) {
+        s.kept = { text: raw.kept.text.trim(), at: typeof raw.kept.at === 'number' ? raw.kept.at : Date.now() };
+      }
+      var used = {};
+      s.wishes.forEach(function (w) {
+        if (!Number.isInteger(w.slot) || w.slot < 0 || w.slot >= SLOTS.length || used[w.slot]) {
+          for (var i = 0; i < SLOTS.length; i++) { if (!used[i]) { w.slot = i; break; } }
+        }
+        used[w.slot] = true;
+      });
+      if (s.kept) s.wishes = [];
+    } catch (e) { return blank(); }
+    return s;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  /* ---------- date rules ---------- */
+  function lastBurnDay() {
+    var b = state.burned;
+    return b.length ? ymd(new Date(b[b.length - 1])) : null;
+  }
+  function canDrawTonight() {
+    if (!state.ritualStart || state.burned.length >= NIGHTS || state.wishes.length <= 1) return false;
+    var last = lastBurnDay();
+    return last === null || ymd() > last;
+  }
+  function canOpenFinal() {
+    var last = lastBurnDay();
+    return !!state.ritualStart && state.burned.length >= NIGHTS && !!last && ymd() > last;
+  }
+
+  /* ---------- slips ---------- */
+  function paintSlip(el, i) {
+    var tint = TINTS[((i % TINTS.length) + TINTS.length) % TINTS.length];
+    el.style.background = 'linear-gradient(135deg, ' + tint + ' 0%, #e7d4ae 62%, #d2ba8d 100%)';
+  }
+  function makeGhost(tintIdx) {
+    var g = document.createElement('div');
+    g.className = 'slip ghost';
+    paintSlip(g, tintIdx);
+    return g;
+  }
+  function renderSlips() {
+    var wrapEl = $('#slips');
+    wrapEl.innerHTML = '';
+    state.wishes.forEach(function (w) {
+      var s = SLOTS[w.slot] || SLOTS[0];
+      var el = document.createElement('div');
+      el.className = 'slip';
+      el.style.left = s.x + '%';
+      el.style.bottom = s.y + '%';
+      el.style.transform = 'translateX(-50%) rotate(' + s.r + 'deg)';
+      paintSlip(el, w.slot);
+      wrapEl.appendChild(el);
+    });
+  }
+
+  /* ---------- panel rendering ---------- */
+  function renderPanel() {
+    var p = $('#panel');
+    var fromH = p.getBoundingClientRect().height;
+    var n = state.wishes.length;
+    var burns = state.burned.length;
+    var phase = state.kept ? 'kept' : (!state.ritualStart ? (n < MAX ? 'collect' : 'ready') : (burns < NIGHTS ? 'burn' : 'final'));
+    if (lastPhase && lastPhase !== phase && !prefersReduce()) {
+      p.classList.add('swap');
+      clearTimeout(swapTimer);
+      swapTimer = setTimeout(function () { p.classList.remove('swap'); }, 420);
+    }
+    lastPhase = phase;
+
+    if (state.kept) {
+      p.innerHTML =
+        '<div class="panel-head"><span class="kicker">Yours to keep</span><span class="count">' + NEXT + '</span></div>' +
+        '<article class="kept">' +
+          '<p class="kicker">Your wish for ' + NEXT + '</p>' +
+          '<blockquote>' + esc(state.kept.text) + '</blockquote>' +
+          '<p class="hint">Read it every morning.</p>' +
+        '</article>';
+      settlePanel(p, fromH);
+      return;
+    }
+
+    if (!state.ritualStart && n < MAX) {
+      p.innerHTML =
+        '<div class="panel-head"><span class="kicker">Step 1 · Write</span><span class="count"><b>' + n + '</b> / ' + MAX + ' in the jar</span></div>' +
+        '<div class="pips" aria-hidden="true">' + pips(MAX, n) + '</div>' +
+        '<form id="wishForm" class="wish-form" autocomplete="off">' +
+          '<label class="sr-only" for="wishInput">Your wish</label>' +
+          '<textarea id="wishInput" name="wish" rows="2" maxlength="140" required placeholder="A wish for ' + NEXT + '… e.g. Learn to cook adobo like Mom"></textarea>' +
+          '<div class="form-row">' +
+            '<p class="hint">Stays sealed in the jar.</p>' +
+            '<button class="btn primary" id="addBtn" type="submit">Fold and add</button>' +
+          '</div>' +
+        '</form>';
+      $('#wishForm', p).addEventListener('submit', onAddWish);
+      settlePanel(p, fromH);
+      return;
+    }
+
+    if (!state.ritualStart) {
+      p.innerHTML =
+        '<div class="panel-head"><span class="kicker">Step 2 · The jar</span><span class="count"><b>13</b> / 13</span></div>' +
+        '<div class="pips" aria-hidden="true">' + pips(MAX, MAX) + '</div>' +
+        '<h2 class="panel-title">The jar is full.</h2>' +
+        '<p class="note">All 13 wishes are sealed. From tonight, draw one a night — not to read, just to burn.</p>' +
+        '<button class="btn primary" id="startBtn" type="button">Start the ritual</button>' +
+        '<p class="hint">Traditionally starts Dec 25 — you can start tonight.</p>';
+      $('#startBtn', p).addEventListener('click', onStart);
+      settlePanel(p, fromH);
+      return;
+    }
+
+    if (burns < NIGHTS) {
+      var ok = canDrawTonight();
+      p.innerHTML =
+        '<div class="panel-head"><span class="kicker">Step 2 · Burning</span><span class="count">Night <b>' + (burns + 1) + '</b> of ' + NIGHTS + '</span></div>' +
+        '<div class="pips" aria-hidden="true">' + pips(NIGHTS, burns) + '</div>' +
+        '<h2 class="panel-title">' + n + ' wishes left in the jar.</h2>' +
+        '<p class="note">One a night. Draw without reading, then burn it.</p>' +
+        '<button class="btn primary" id="drawBtn" type="button"' + (ok ? '' : ' disabled') + '>' + (ok ? 'Draw a wish' : 'Come back tomorrow') + '</button>' +
+        '<p class="hint">' + (ok ? 'One a night — no reading.' : 'Already drawn tonight. Come back tomorrow.') + '</p>';
+      if (ok) $('#drawBtn', p).addEventListener('click', onDraw);
+      settlePanel(p, fromH);
+      return;
+    }
+
+    var canOpen = canOpenFinal();
+    p.innerHTML =
+      '<div class="panel-head"><span class="kicker">Step 3 · The last wish</span><span class="count"><b>12</b> / 12 nights</span></div>' +
+      '<div class="pips" aria-hidden="true">' + pips(NIGHTS, NIGHTS) + '</div>' +
+      '<h2 class="panel-title">One wish left.</h2>' +
+      '<p class="note">This one is yours. Open it — only you can make it happen.</p>' +
+      '<button class="btn primary" id="openBtn" type="button"' + (canOpen ? '' : ' disabled') + '>' + (canOpen ? 'Open the last wish' : 'Opens tomorrow') + '</button>' +
+      '<p class="hint">' + (canOpen ? 'Read it every morning.' : 'One more night. It opens tomorrow.') + '</p>';
+    if (canOpen) $('#openBtn', p).addEventListener('click', onOpenFinal);
+    settlePanel(p, fromH);
+  }
+
+  function settlePanel(p, fromH) {
+    if (prefersReduce() || !fromH) return;
+    var toH = p.getBoundingClientRect().height;
+    if (Math.abs(toH - fromH) < 2) return;
+    p.style.overflow = 'hidden';
+    p.style.height = fromH + 'px';
+    void p.offsetHeight;
+    p.style.transition = 'height .36s cubic-bezier(.2, .7, .3, 1)';
+    p.style.height = toH + 'px';
+    clearTimeout(panelH);
+    panelH = setTimeout(function () {
+      p.style.height = ''; p.style.overflow = ''; p.style.transition = '';
+    }, 380);
+  }
+
+  function renderSteps() {
+    var n = state.wishes.length;
+    var burns = state.burned.length;
+    var doneOpen = !!state.kept;
+    var st = {
+      write: n >= MAX || state.ritualStart || doneOpen ? 'done' : 'active',
+      burn: burns >= NIGHTS || doneOpen ? 'done' : (state.ritualStart ? 'active' : 'pending'),
+      open: doneOpen ? 'done' : (burns >= NIGHTS ? 'active' : 'pending')
+    };
+    Array.prototype.forEach.call(document.querySelectorAll('#steps li'), function (li) {
+      li.classList.remove('active', 'done');
+      var s = st[li.dataset.step];
+      if (s === 'active' || s === 'done') li.classList.add(s);
+    });
+  }
+
+  function render() {
+    renderSlips();
+    renderSteps();
+    renderPanel();
+    $('#jar').classList.toggle('sealed', state.wishes.length === MAX && !state.ritualStart && !state.kept);
+    $('#steps').classList.toggle('all-done', !!state.kept);
+    var rb = $('#resetBtn');
+    if (rb) rb.hidden = !hasAnything();
+  }
+
+  /* ---------- animations ---------- */
+  function jolt(jar) {
+    jar.classList.remove('jolt');
+    void jar.offsetWidth;
+    jar.classList.add('jolt');
+    setTimeout(function () { jar.classList.remove('jolt'); }, 580);
+  }
+
+  function embers(x, y) {
+    var scene = $('#scene');
+    for (var i = 0; i < 9; i++) {
+      (function () {
+        var e = document.createElement('span');
+        e.className = 'ember';
+        e.style.left = x + 'px';
+        e.style.top = y + 'px';
+        scene.appendChild(e);
+        var dx = (Math.random() - .5) * 76;
+        var dy = -28 - Math.random() * 84;
+        var dur = 580 + Math.random() * 520;
+        var anim = e.animate([
+          { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
+          { transform: 'translate(-50%,-50%) translate(' + dx + 'px,' + dy + 'px) scale(.2)', opacity: 0 }
+        ], { duration: dur, easing: 'cubic-bezier(.2,.6,.4,1)' });
+        anim.finished.then(function () { e.remove(); }, function () { e.remove(); });
+      })();
+    }
+  }
+
+  function spark(x, y) {
+    var scene = $('#scene');
+    var s = document.createElement('span');
+    s.className = 'spark';
+    s.style.left = x + 'px';
+    s.style.top = y + 'px';
+    scene.appendChild(s);
+    var anim = s.animate([
+      { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
+      { transform: 'translate(-50%,-50%) translate(' + (16 + Math.random() * 18) + 'px,-190px) scale(.35)', opacity: 0 }
+    ], { duration: 1250, easing: 'cubic-bezier(.25,.1,.4,1)' });
+    anim.finished.then(function () { s.remove(); }, function () { s.remove(); });
+  }
+
+  function dropSlipToJar(slotIdx) {
+    return new Promise(function (resolve) {
+      var scene = $('#scene'), slips = $('#slips'), mouth = $('.jar-mouth'), jar = $('#jar');
+      var sr = scene.getBoundingClientRect();
+      var mr = mouth.getBoundingClientRect();
+      var pr = slips.getBoundingClientRect();
+      var s = SLOTS[slotIdx] || SLOTS[0];
+      var sx = mr.left - sr.left + mr.width / 2;
+      var sy = mr.top - sr.top + mr.height / 2 - 30;
+      var tx = pr.left - sr.left + pr.width * (s.x / 100);
+      var ty = pr.bottom - sr.top - pr.height * (s.y / 100);
+      var dx = tx - sx, dy = ty - sy;
+      var ghost = makeGhost(slotIdx);
+      ghost.style.left = sx + 'px';
+      ghost.style.top = sy + 'px';
+      scene.appendChild(ghost);
+      jolt(jar);
+      var anim = ghost.animate([
+        { transform: 'translate(-50%,-50%) translate(0px,-6px) rotate(-12deg) scale(.82)', opacity: 0 },
+        { opacity: 1, offset: .28 },
+        { transform: 'translate(-50%,-50%) translate(' + (dx * .45) + 'px,' + (dy * .35 - 10) + 'px) rotate(16deg) scale(1.05)', opacity: 1, offset: .64 },
+        { transform: 'translate(-50%,-50%) translate(' + dx + 'px,' + dy + 'px) rotate(' + s.r + 'deg) scale(1)', opacity: 1 }
+      ], { duration: 760, easing: 'cubic-bezier(.25,.8,.35,1)' });
+      anim.finished.then(function () { ghost.remove(); resolve(); }, function () { ghost.remove(); resolve(); });
+    });
+  }
+
+  function burnWish(idx) {
+    var scene = $('#scene'), jar = $('#jar'), slips = $('#slips'), flame = $('#flame');
+    var sr = scene.getBoundingClientRect();
+    var slipEl = slips.children[idx];
+    var pr = slipEl ? slipEl.getBoundingClientRect() : null;
+    var mr = $('.jar-mouth').getBoundingClientRect();
+    var fr = flame.getBoundingClientRect();
+    var wish = state.wishes[idx];
+    var slot = SLOTS[wish.slot] || SLOTS[0];
+    var start = pr
+      ? { x: pr.left - sr.left + pr.width / 2, y: pr.top - sr.top + pr.height / 2 }
+      : { x: mr.left - sr.left + mr.width / 2, y: mr.top - sr.top };
+    var mouth = { x: mr.left - sr.left + mr.width / 2, y: mr.top - sr.top - 26 };
+    var fire = { x: fr.left - sr.left + fr.width / 2, y: fr.top - sr.top + fr.height / 2 + 4 };
+
+    var ghost = makeGhost(wish.slot);
+    ghost.style.left = start.x + 'px';
+    ghost.style.top = start.y + 'px';
+    ghost.style.transform = 'translate(-50%,-50%) rotate(' + slot.r + 'deg)';
+    scene.appendChild(ghost);
+
+    function finish(resolve) {
+      ghost.remove();
+      flame.classList.remove('flare');
+      resolve();
+    }
+
+    return new Promise(function (resolve) {
+      var move = ghost.animate([
+        { transform: 'translate(-50%,-50%) translate(0px,0px) rotate(' + slot.r + 'deg) scale(1)' },
+        { transform: 'translate(-50%,-50%) translate(' + (mouth.x - start.x) + 'px,' + (mouth.y - start.y) + 'px) rotate(8deg) scale(1.05)', offset: .42 },
+        { transform: 'translate(-50%,-50%) translate(' + (fire.x - start.x) + 'px,' + (fire.y - start.y - 16) + 'px) rotate(-16deg) scale(.98)', offset: .78 },
+        { transform: 'translate(-50%,-50%) translate(' + (fire.x - start.x) + 'px,' + (fire.y - start.y) + 'px) rotate(-4deg) scale(.62)' }
+      ], { duration: 1450, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
+      jolt(jar);
+
+      move.finished.then(function () {
+        flame.classList.add('flare');
+        ghost.classList.add('burning');
+        embers(fire.x, fire.y);
+        var fade = ghost.animate([
+          { clipPath: 'inset(0 0 0 0)', filter: 'brightness(1)', opacity: 1 },
+          { clipPath: 'inset(0 0 68% 0)', filter: 'brightness(1.55)', opacity: 1, offset: .6 },
+          { clipPath: 'inset(0 0 100% 0)', filter: 'brightness(1.2)', opacity: 0 }
+        ], { duration: 700, easing: 'ease-in', fill: 'forwards' });
+        fade.finished.then(function () {
+          ghost.remove();
+          spark(fire.x, fire.y);
+          setTimeout(function () { flame.classList.remove('flare'); }, 800);
+          resolve();
+        }, function () { finish(resolve); });
+      }, function () { finish(resolve); });
+    });
+  }
+
+  /* ---------- actions ---------- */
+  function addWishNow(text) {
+    haptic(6);
+    var freeSlot = -1;
+    for (var i = 0; i < SLOTS.length; i++) {
+      if (!state.wishes.some(function (w) { return w.slot === i; })) { freeSlot = i; break; }
+    }
+    state.wishes.push({ id: uid(), text: text, slot: freeSlot < 0 ? 0 : freeSlot });
+    save();
+    render();
+    var n = state.wishes.length;
+    toast('Wish #' + n + ' is in the jar.');
+    if (n < MAX) {
+      var inp = $('#wishInput');
+      if (inp) { try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); } }
+    }
+  }
+
+  function onAddWish(e) {
+    e.preventDefault();
+    if (busy) return;
+    var form = e.currentTarget;
+    var input = $('#wishInput', form);
+    var text = (input.value || '').trim();
+    if (!text || state.wishes.length >= MAX) return;
+    if (!canAnimate()) { addWishNow(text); return; }
+    busy = true;
+    var btn = $('#addBtn', form);
+    if (btn) { btn.disabled = true; btn.textContent = 'Itinitiklop…'; }
+    input.blur();
+    var freeSlot = 0;
+    for (var i = 0; i < SLOTS.length; i++) {
+      if (!state.wishes.some(function (w) { return w.slot === i; })) { freeSlot = i; break; }
+    }
+    dropSlipToJar(freeSlot).then(function () {
+      busy = false;
+      addWishNow(text);
+    }, function () {
+      busy = false;
+      addWishNow(text);
+    });
+  }
+
+  function onStart() {
+    if (busy || state.ritualStart || state.wishes.length < MAX) return;
+    haptic(10);
+    state.ritualStart = ymd();
+    save();
+    render();
+    toast('The 13 nights begin. Draw a wish tonight.');
+  }
+
+  function commitBurn(idx) {
+    haptic(16);
+    state.wishes.splice(idx, 1);
+    state.burned.push(Date.now());
+    save();
+    render();
+    var left = state.wishes.length;
+    toast(left <= 1 ? 'Wish sent. One wish left.' : 'Wish sent. ' + left + ' left in the jar.');
+  }
+
+  function onDraw() {
+    if (busy || !canDrawTonight()) return;
+    busy = true;
+    var btn = $('#drawBtn');
+    if (btn) { btn.disabled = true; btn.textContent = 'Drawing…'; }
+    var idx = Math.floor(Math.random() * state.wishes.length);
+    var done = function () { busy = false; commitBurn(idx); };
+    if (!canAnimate()) { done(); return; }
+    burnWish(idx).then(done, done);
+  }
+
+  function onOpenFinal() {
+    if (busy || !canOpenFinal()) return;
+    var wish = state.wishes[0];
+    if (!wish) return;
+    state.kept = { text: wish.text, at: Date.now() };
+    state.wishes = [];
+    save();
+    render();
+    openReveal(wish.text);
+  }
+
+  /* ---------- reveal ---------- */
+  function openReveal(text) {
+    var r = $('#reveal');
+    var wrap = $('.wrap');
+    if (wrap && 'inert' in wrap) wrap.inert = true;
+    haptic([10, 30, 18]);
+    $('#revealKicker').textContent = 'The last wish · ' + NEXT;
+    $('#seal').textContent = NEXT;
+    $('#revealText').textContent = text;
+    r.classList.add('open');
+    r.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    var cb = $('#revealClose');
+    try { cb.focus({ preventScroll: true }); } catch (e) { cb.focus(); }
+  }
+  function closeReveal() {
+    var r = $('#reveal');
+    r.classList.remove('open');
+    r.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    var wrap = $('.wrap');
+    if (wrap && 'inert' in wrap) wrap.inert = false;
+    var panel = $('#panel');
+    if (panel) { try { panel.focus({ preventScroll: true }); } catch (e) { panel.focus(); } }
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer;
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3400);
+  }
+
+  /* ---------- reset ---------- */
+  var resetArmed = null;
+  function disarmReset(btn) {
+    clearTimeout(resetArmed);
+    resetArmed = null;
+    btn.classList.remove('armed');
+    btn.textContent = 'New jar';
+  }
+  function hasAnything() { return state.wishes.length > 0 || state.burned.length > 0 || !!state.kept || !!state.ritualStart; }
+
+  /* ---------- stars ---------- */
+  function initStars() {
+    var sky = $('.sky');
+    var count = window.innerWidth < 600 ? 22 : 36;
+    var html = '';
+    for (var i = 0; i < count; i++) {
+      var x = (Math.random() * 100).toFixed(2);
+      var y = (Math.random() * 72).toFixed(2);
+      var size = Math.random() < .85 ? 1.4 : 2.1;
+      var d = (Math.random() * 6).toFixed(2);
+      var t = (4 + Math.random() * 5.4).toFixed(2);
+      var o = (.18 + Math.random() * .38).toFixed(2);
+      html += '<span style="left:' + x + '%;top:' + y + '%;width:' + size + 'px;height:' + size + 'px;--d:' + d + 's;--t:' + t + 's;--o:' + o + '"></span>';
+    }
+    sky.innerHTML = html;
+  }
+
+  /* ---------- init ---------- */
+  $('#heroDate').textContent = 'Dec 21, ' + Y + ' — Jan 6, ' + NEXT;
+  $('#jarTag').textContent = NEXT;
+  $('#seal').textContent = NEXT;
+  initStars();
+  render();
+
+  $('#jar').addEventListener('pointerdown', function () {
+    if (prefersReduce()) return;
+    jolt($('#jar'));
+    haptic(6);
+  });
+
+  var resetBtn = $('#resetBtn');
+  resetBtn.addEventListener('click', function () {
+    if (!hasAnything()) { toast('The jar is empty.'); return; }
+    if (resetArmed) {
+      disarmReset(resetBtn);
+      state = blank();
+      save();
+      render();
+      toast('New jar started.');
+      return;
+    }
+    resetBtn.classList.add('armed');
+    resetBtn.textContent = 'Tap again to confirm';
+    resetArmed = setTimeout(function () { disarmReset(resetBtn); }, 4000);
+  });
+
+  $('#revealClose').addEventListener('click', closeReveal);
+  $('#reveal').addEventListener('click', function (e) { if (e.target === e.currentTarget) closeReveal(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && $('#reveal').classList.contains('open')) closeReveal();
+  });
+})();
+</script>
+</body>
+</html>
